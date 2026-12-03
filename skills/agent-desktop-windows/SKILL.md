@@ -31,17 +31,13 @@ PowerShell appends a line ending to piped text, so `--stdin` keeps it; use `cmd 
 
 - A covered window can be driven headless. A snapshot of a minimized window marks every element `offscreen`, so none of its controls can take a ref action.
   Headless `restore` of a minimized window is refused with `POLICY_DENIED` and nothing is sent, because some applications (the Management Console, Character Map) activate themselves when restored whatever show command is used. Stop on that refusal; restoring a maximized window stays headless.
-- UIPI (User Interface Privilege Isolation) blocks input into a higher-integrity
-  process. Ask the user to run the CLI at the target's integrity level when needed;
-  a working observation does not establish input permission.
+- UIPI (User Interface Privilege Isolation) blocks input into a higher-integrity process. Ask the user to run the CLI at the target's integrity level when needed; a working observation does not establish input permission.
 - Headless routes use UIA patterns, legacy accessibility and native control
   messages; none takes the foreground. `agent-desktop type`, `agent-desktop right-click`,
   `agent-desktop focus`, an expand that opens a popup (combo box, menu), `agent-desktop scroll-to`
   on an item of a Win32 tree view and physical input need headed mode; a semantic value write may work instead when it matches the user's task.
   Never retry a refusal headed.
-- A ref must be unique in its window, or inside its nearest unique ancestor (a
-  cell inside its row), at capture and resolution. A root drill cannot make
-  identical twins unique. Choose a distinct control.
+- A ref must be unique in its window, or inside its nearest unique ancestor (a cell inside its row), at capture and resolution. A root drill cannot make identical twins unique. Choose a distinct control.
 - `press escape` with `--app` or `--window-id` on a window that is not in front is
   refused as before, unless that window shows an open menu, combo box or split
   button: then the innermost one is collapsed (`ExpandCollapsePattern.Collapse`),
@@ -74,6 +70,7 @@ PowerShell appends a line ending to piped text, so `--stdin` keeps it; use `cmd 
   on entry, but leaves an already-open center open. Budget for the measured
   1254.2 ms per poll median plus the polling interval; transient toasts can be missed.
 - `agent-desktop cursor-overlay enable` reports `rendered: true` only after renderer acknowledgement.
+  The renderer starts from `agent-desktop.exe` or the npm `agent-desktop-win32-<x64|arm64>.exe`.
   It does not move the physical pointer, and headed actions skip its travel animation.
 - Sandboxes are not available on Windows yet; for your own container see `agent-browser.dev/desktop/guides/docker-container`.
 
