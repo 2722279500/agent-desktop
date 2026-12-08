@@ -1,5 +1,7 @@
 # agent-desktop
 
+[English](README.md) | **简体中文**
+
 为 AI 智能体提供计算机操作能力：在 macOS、Windows 和 Linux 上通过操作系统辅助功能树查看并操作桌面应用。
 
 <p>
