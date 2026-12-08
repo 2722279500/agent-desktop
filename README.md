@@ -1,5 +1,7 @@
 # agent-desktop
 
+**English** | [简体中文](README-cn.md)
+
 Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.
 
 <p>
